@@ -428,24 +428,5 @@ pip install --no-cache-dir -r requirements.txt
 - [HDFS Documentation](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsUserGuide.html)
 - [Evidently AI - Drift Detection](https://docs.evidentlyai.com/)
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is proprietary and confidential.
-
-## 👥 Support
-
-For issues and questions:
-- Create an issue in the repository
-- Contact the ML Platform team
-
----
 
 **Built with ❤️ for Mobile Game Analytics**
