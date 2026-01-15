@@ -1,0 +1,100 @@
+# ML Platform Configuration
+
+# Database Configuration
+database:
+  postgres:
+    host: localhost
+    port: 5432
+    database: feature_store
+    schema: public
+
+  hadoop:
+    namenode: hdfs://localhost:9000
+    feature_path: /ml_platform/features
+    model_path: /ml_platform/models
+
+# Feature Store Configuration
+feature_store:
+  # Feature sets to monitor
+  feature_sets:
+    - name: "user_engagement_v1"
+      description: "User engagement features for LTV prediction"
+      features:
+        - session_count_7d
+        - avg_session_duration
+        - days_since_install
+        - purchase_count
+        - total_spend
+
+    - name: "vip_behavior_v1"
+      description: "VIP behavior features"
+      features:
+        - premium_item_purchases
+        - guild_activity_score
+        - daily_login_streak
+        - friend_count
+        - level_progression
+
+    - name: "monetization_v1"
+      description: "Monetization features"
+      features:
+        - revenue_7d
+        - revenue_30d
+        - avg_transaction_value
+        - purchase_frequency
+        - time_to_first_purchase
+
+# Drift Detection Configuration
+drift_detection:
+  # Statistical test thresholds
+  thresholds:
+    psi_threshold: 0.2 # Population Stability Index
+    ks_threshold: 0.1 # Kolmogorov-Smirnov test
+    chi_square_threshold: 0.05 # Chi-square test
+    jsd_threshold: 0.1 # Jensen-Shannon divergence
+
+  # Reference window (days)
+  reference_window: 30
+
+  # Detection window (days)
+  detection_window: 7
+
+# Model Performance Configuration
+model_monitoring:
+  metrics:
+    classification:
+      - accuracy
+      - precision
+      - recall
+      - f1_score
+      - auc_roc
+      - log_loss
+
+    regression:
+      - mse
+      - rmse
+      - mae
+      - r2_score
+      - mape
+
+  # Alert thresholds (percentage degradation)
+  alert_thresholds:
+    accuracy_drop: 0.05
+    precision_drop: 0.05
+    recall_drop: 0.05
+    error_increase: 0.10
+
+# UI Configuration
+ui:
+  page_title: "ML Platform - Feature & Model Monitor"
+  page_icon: "📊"
+  layout: "wide"
+
+  # Refresh intervals (seconds)
+  auto_refresh: false
+  refresh_interval: 300
+
+  # Chart settings
+  charts:
+    height: 400
+    theme: "plotly_white"

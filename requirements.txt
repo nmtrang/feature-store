@@ -1,0 +1,32 @@
+# Core Dependencies
+streamlit
+pandas
+numpy
+
+# Visualization
+plotly
+matplotlib
+seaborn
+
+# Database Connectors
+psycopg2-binary
+sqlalchemy
+pyarrow
+hdfs
+
+# Machine Learning & Drift Detection
+scikit-learn
+scipy
+evidently
+
+# Model Management
+mlflow
+joblib
+
+# Configuration
+pyyaml
+python-dotenv
+
+# Utilities
+loguru
+pydantic
